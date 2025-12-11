@@ -1,0 +1,179 @@
+/* ====== WARNA UTAMA ====== */
+:root {
+    --pink: #ff8fb1;
+    --pink-soft: #ffd8e4;
+    --text-dark: #555;
+    --bg-soft: #fff6fa;
+}
+
+/* ====== GLOBAL ====== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fdfdfd;
+}
+
+.text-pink {
+    color: var(--pink);
+}
+
+.bg-pink {
+    background-color: var(--pink);
+}
+
+/* ====== NAVBAR ====== */
+.navbar {
+    padding: 15px 0;
+}
+
+.nav-link {
+    color: #777 !important;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--pink) !important;
+}
+
+/* ====== HERO ====== */
+.pastel-hero {
+    background: linear-gradient(135deg, #ffe6ef, #fff);
+    padding-top: 120px;
+}
+
+.pastel-photo {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #fff;
+    box-shadow: 0 5px 20px rgba(255, 124, 166, 0.2);
+}
+
+/* ====== ABOUT ====== */
+.about-photo {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 5px solid #fff;
+}
+
+.pastel-frame {
+    box-shadow: 0 6px 25px rgba(255, 124, 166, 0.2);
+}
+
+/* ====== SECTION STYLE ====== */
+.pastel-section {
+    background-color: var(--bg-soft);
+}
+
+h2 {
+    font-size: 2.3rem;
+}
+
+/* ====== PROJECT CARD ====== */
+.project-card {
+    background: #fff;
+    border-radius: 18px;
+    transition: 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 124, 166, 0.25);
+}
+
+.project-thumb {
+    width: 100%;
+    height: 220px;
+    border-radius: 14px;
+    overflow: visible; /* penting! shadow tidak terpotong */
+}
+
+.project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-img {
+    box-shadow: 0 12px 30px rgba(255, 105, 155, 0.35) !important;
+    border-radius: 14px;
+    transition: 0.3s ease-in-out;
+}
+
+.project-img:hover {
+    box-shadow: 0 18px 45px rgba(255, 105, 155, 0.55) !important;
+    transform: scale(1.03);
+}
+
+
+/* ====== PROGRESS BAR ====== */
+.pastel-progress {
+    height: 15px;
+    border-radius: 50px;
+    background: #ffe8f0;
+}
+
+.pastel-progress .progress-bar {
+    background: var(--pink);
+    border-radius: 50px;
+    font-size: 12px;
+}
+
+/* ====== FOOTER ====== */
+footer {
+    background: #fff;
+    border-top: 1px solid #f0f0f0;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+    .pastel-photo {
+        width: 140px;
+        height: 140px;
+    }
+
+    .about-photo {
+        width: 200px;
+        height: 200px;
+    }
+
+    .project-thumb {
+        height: 180px;
+    }
+}
+
+/* =========================== */
+/*     ANIMASI & PINK SHADOW   */
+/* =========================== */
+
+/* Animasi zoom halus */
+@keyframes softZoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); }
+}
+
+/* Animasi floating lembut */
+@keyframes floating {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+}
+
+/* Efek shadow pink lebih tegas */
+.pastel-photo,
+.about-photo,
+.project-img {
+    box-shadow: 0 10px 30px rgba(255, 105, 155, 0.35) !important;
+    transition: 0.4s ease-in-out;
+}
+
+/* Animasi saat hover */
+.pastel-photo:hover,
+.about-photo:hover,
+.project-img:hover {
+    animation: softZoom 0.6s ease forwards, floating 3s ease-in-out infinite;
+    box-shadow: 0 15px 40px rgba(255, 105, 155, 0.5) !important;
+}
+

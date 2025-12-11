@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Welcome Player</title>
+    <style>
+        :root{
+            --bg:#0b1020;
+            --card:#0f1724;
+            --accent:#ff8fb1; /* warna baru */
+            --muted:#d7b9c7; /* sedikit dipink-an biar selaras */
+        }
+
+        html,body{
+            height:100%;margin:0;
+            font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+        }
+
+        body{
+            background: radial-gradient(ellipse at 20% 10%, rgba(255,143,177,0.09), transparent 10%),
+            linear-gradient(180deg,#071028 0%, #061827 100%);
+            display:grid;place-items:center;color:white;
+        }
+
+        .stage{width:100%;max-width:880px;padding:48px;box-sizing:border-box;position:relative;min-height:420px;display:grid;place-items:center}
+
+        .card{
+            background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+            border:1px solid rgba(255,255,255,0.05);
+            backdrop-filter: blur(6px);
+            border-radius:18px;padding:48px;
+            display:flex;flex-direction:column;align-items:center;gap:20px;
+        }
+
+        h1{
+            margin:0;font-size:clamp(28px,5vw,46px);
+            letter-spacing:1px;display:flex;align-items:center;gap:12px;
+        }
+
+        .spark{color:var(--accent)}
+
+        .subtitle{color:var(--muted);font-size:18px}
+
+        .start-btn{
+            margin-top:6px;padding:14px 26px;
+            border-radius:999px;border:0;background:transparent;
+            color:var(--accent);font-weight:700;letter-spacing:0.6px;
+            cursor:pointer;outline:none;
+            display:flex;align-items:center;gap:12px;
+            box-shadow:0 6px 18px rgba(0,0,0,0.45);
+        }
+
+        .stars{position:absolute;inset:0;pointer-events:none}
+        .star{
+            position:absolute;font-size:18px;opacity:0.9;
+            transform-origin:center;
+            filter:drop-shadow(0 6px 10px rgba(0,0,0,0.45));
+            color:var(--accent);
+        }
+
+        @keyframes floatUp {
+            0%{transform:translateY(0) scale(1);opacity:0}
+            10%{opacity:1}
+            100%{transform:translateY(-160px) scale(0.6);opacity:0}
+        }
+
+        .ripple{
+            position:absolute;border-radius:50%;
+            transform:translate(-50%,-50%);
+            background:radial-gradient(circle, rgba(255,143,177,0.18), rgba(255,143,177,0.06));
+            pointer-events:none;animation:rip 700ms ease-out;
+        }
+
+        @keyframes rip{
+            from{opacity:0.9;transform:translate(-50%,-50%) scale(0.3)}
+            to{opacity:0;transform:translate(-50%,-50%) scale(2.6)}
+        }
+
+        .hidden{animation:fadeOut 420ms ease forwards}
+        @keyframes fadeOut{to{opacity:0;transform:scale(0.98);visibility:hidden}}
+
+        @media (max-width:520px){
+            .card{padding:28px;border-radius:12px}
+        }
+    </style>
+</head>
+<body>
+
+<main class="stage">
+    <div class="stars"></div>
+
+    <section class="card" id="intro">
+        <h1><span class="spark">✨</span> Welcome Player <span class="spark">✨</span></h1>
+        <p class="subtitle">Tap to Start</p>
+        <button class="start-btn" id="startBtn">⭐ Mulai</button>
+    </section>
+</main>
+
+<script>
+    // Stars
+    const starsEl = document.querySelector('.stars');
+    for(let i=0;i<12;i++){
+        const s = document.createElement('div');
+        s.className='star';
+        s.textContent='⭐';
+        s.style.left = Math.random()*100 + '%';
+        s.style.top = (50 + Math.random()*40) + '%';
+        s.style.fontSize = (14 + Math.random()*24) + 'px';
+        const delay = Math.random()*3;
+        const dur = 3 + Math.random()*3;
+        s.style.animation = `floatUp ${dur}s ease-in ${delay}s infinite`;
+        starsEl.appendChild(s);
+    }
+
+    // Ripple + navigation
+    const startBtn = document.getElementById('startBtn');
+    const intro = document.getElementById('intro');
+
+    function createRipple(x,y){
+        const r = document.createElement('span');
+        r.className='ripple';
+        r.style.left = x + 'px';
+        r.style.top = y + 'px';
+        intro.appendChild(r);
+        setTimeout(()=> r.remove(),800);
+    }
+
+    function goNext(e){
+        const rect = intro.getBoundingClientRect();
+        const x = (e.clientX || (e.touches?.[0].clientX)) - rect.left;
+        const y = (e.clientY || (e.touches?.[0].clientY)) - rect.top;
+        createRipple(x,y);
+
+        intro.classList.add('hidden');
+
+        // redirect ke home.html
+        setTimeout(()=>{
+            window.location.href = "home.html";
+        }, 500);
+    }
+
+    startBtn.addEventListener('click', goNext);
+    intro.addEventListener('click', (e)=>{ if(e.target !== startBtn) goNext(e); });
+</script>
+
+</body>
+</html>
